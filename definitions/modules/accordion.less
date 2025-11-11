@@ -15,13 +15,12 @@
 @type    : 'module';
 @element : 'accordion';
 
-@import (multiple) '../../theme.config';
+@import (multiple) '../../../../theme/theme.config';
 
 /*******************************
             Accordion
 *******************************/
 
-.ui.accordion,
 .ui.accordion .accordion {
   max-width: 100%;
 }
@@ -31,13 +30,13 @@
 }
 
 /* Title */
-.ui.accordion .title,
-.ui.accordion .accordion .title {
+.ui.accordion > .title:first-child,
+.ui.accordion .accordion >  .title:first-child {
   cursor: pointer;
 }
 
 /* Default Styling */
-.ui.accordion .title:not(.ui) {
+.ui.accordion > .title:not(.ui):first-child {
   padding: @titlePadding;
   font-family: @titleFont;
   font-size: @titleFontSize;
@@ -45,7 +44,7 @@
 }
 
 /* Content */
-.ui.accordion .title ~ .content,
+.ui.accordion > .title:first-child ~ .content,
 .ui.accordion .accordion .title ~ .content {
   display: none;
 }
@@ -61,8 +60,8 @@
 }
 
 /* Arrow */
-.ui.accordion .title .dropdown.icon,
-.ui.accordion .accordion .title .dropdown.icon {
+.ui.accordion > .title:first-child .dropdown.icon,
+.ui.accordion .accordion > .title:first-child .dropdown.icon {
   display: @iconDisplay;
   float: @iconFloat;
   opacity: @iconOpacity;
@@ -216,4 +215,3 @@
 }
 
 .loadUIOverrides();
-
